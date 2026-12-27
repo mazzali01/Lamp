@@ -1,0 +1,214 @@
+.content {
+    width: 100%;
+    min-height: 100vh;
+    padding: calc(var(--nav-height) + 28px) 24px 44px;
+    background: var(--bg-soft);
+}
+
+.subjects {
+    display: grid;
+    width: min(100%, 1160px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 20px;
+    margin: 0 auto;
+}
+
+.subject {
+    display: flex;
+    min-width: 0;
+    min-height: 190px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    background: var(--bg);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subject:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+}
+
+.subject:focus-visible {
+    outline: 3px solid rgba(13, 127, 91, 0.45);
+    outline-offset: 3px;
+}
+
+.subject h1 {
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.subject > p:first-of-type {
+    color: var(--color5);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.subject > p:last-child {
+    min-height: 30px;
+    margin-top: 4px;
+}
+
+.subject > p:last-child:not(:empty) {
+    display: inline-flex;
+    min-width: 56px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--color-primary);
+    background: var(--color1);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.diff-box {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+}
+
+.fundo {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 15, 54, 0.52);
+}
+
+.diff-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(100%, 460px);
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 54px 28px 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    box-shadow: var(--shadow-lg);
+}
+
+.diff-card h1 {
+    color: var(--color5);
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    font-weight: 800;
+    text-align: center;
+}
+
+.exit {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    color: var(--color4);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.exit:hover {
+    color: var(--color-primary);
+    background: var(--bg-soft);
+}
+
+.options {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+#diff-label {
+    display: flex;
+    width: 64px;
+    min-height: 64px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    background: var(--color1);
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+#diff-label:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+}
+
+.options input[type="radio"]:checked + #diff-label {
+    color: #ffffff;
+    background: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+    .subjects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .subjects {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .subject {
+        min-height: 160px;
+    }
+
+    .diff-box {
+        padding: 14px;
+    }
+
+    .diff-card {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .subject,
+    .exit,
+    #diff-label {
+        transition: none;
+    }
+}

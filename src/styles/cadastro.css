@@ -1,0 +1,320 @@
+.container-cadastro {
+    display: grid;
+    width: min(100%, 1200px);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    gap: 24px;
+    margin: 0 auto;
+    padding: calc(var(--nav-height) + 28px) 24px 36px;
+    color: var(--text);
+    background: var(--bg-soft);
+}
+
+.info-cadastro {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: var(--radius-lg);
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 85% 12%, rgba(114, 217, 187, 0.3), transparent 15rem),
+        var(--color-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.auth-brand i {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.info-cadastro h1 {
+    margin-bottom: 16px;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.info-cadastro p {
+    width: 100%;
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.cadastro {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    box-shadow: var(--shadow-md);
+}
+
+.texto-cadastro {
+    width: 100%;
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.texto-cadastro h2 {
+    margin-bottom: 4px;
+    color: var(--color5);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.texto-cadastro p {
+    color: var(--text-muted);
+}
+
+.cadastro form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.cadastro form > label {
+    margin-top: 6px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.cadastro form > input:not([type="submit"]) {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cadastro form > input:not([type="submit"])::placeholder {
+    color: var(--text-muted);
+    font-weight: 500;
+    opacity: 1;
+}
+
+.cadastro form > input:not([type="submit"]):focus {
+    border-color: var(--color-primary);
+    outline: 3px solid rgba(13, 127, 91, 0.18);
+    outline-offset: 1px;
+}
+
+.foto {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.foto p {
+    margin: 0;
+}
+
+#idfoto {
+    display: flex;
+    width: auto;
+}
+
+#idfoto label,
+#cropButton {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    background: var(--color-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#idfoto label:hover,
+#cropButton:hover {
+    border-color: var(--color-primary-hover);
+    background: var(--color-primary-hover);
+}
+
+#foto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#idfoto:focus-within label {
+    outline: 3px solid rgba(13, 127, 91, 0.35);
+    outline-offset: 3px;
+}
+
+.cortar-imagem {
+    display: none;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+.img-container {
+    display: none;
+    width: min(100%, 340px);
+    min-height: 220px;
+    max-height: 360px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+}
+
+.img-container img {
+    max-width: 100%;
+}
+
+#cropButton {
+    width: auto;
+    margin: 0;
+}
+
+.termos-priv {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.termos-priv p {
+    margin: 0;
+    text-align: left;
+}
+
+.termos-priv a,
+.auth-footer a {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.termos-priv a:hover,
+.auth-footer a:hover {
+    color: var(--color-primary-hover);
+}
+
+#button {
+    display: flex;
+    justify-content: stretch;
+    margin: 10px 0 0;
+}
+
+#bt_cad {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    background: var(--color-primary);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#bt_cad:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.auth-footer {
+    padding: 0 20px 24px;
+    text-align: center;
+    background: var(--bg-soft);
+}
+
+.auth-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+@media (max-width: 800px) {
+    .container-cadastro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .info-cadastro {
+        padding: 28px;
+    }
+
+    .auth-brand {
+        margin-bottom: 18px;
+    }
+
+    .info-cadastro h1 {
+        font-size: clamp(1.65rem, 6vw, 2rem);
+    }
+
+    .info-cadastro p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .container-cadastro {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .info-cadastro,
+    .cadastro {
+        padding: 22px 18px;
+    }
+}

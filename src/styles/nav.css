@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans, "Urbanist", "UrbanistLocal", system-ui, -apple-system, sans-serif);
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+#nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--nav-height, 68px);
+    height: auto;
+    padding: 10px clamp(14px, 3vw, 28px);
+    background: #35c594;
+    box-shadow: 0 4px 18px rgba(13, 15, 54, 0.12);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+#nav > input {
+    display: none;
+}
+
+#nav label {
+    flex: 0 0 auto;
+}
+
+#nav label a {
+    display: inline-flex;
+    border-radius: 10px;
+}
+
+#inicio {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    padding: 6px 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+#inicio:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+}
+
+#lista {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+}
+
+#lista li {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+#lista li a {
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+    cursor: pointer;
+}
+
+#lista li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+#lista li img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+#PFPli {
+    display: flex;
+    align-items: center;
+}
+
+@media screen and (max-width: 520px) {
+    #nav {
+        gap: 6px;
+        padding: 8px 12px;
+    }
+
+    #inicio {
+        font-size: 1.05rem;
+        padding: 5px 9px;
+    }
+
+    #lista {
+        gap: 2px;
+    }
+
+    #lista li a {
+        font-size: 0.82rem;
+        padding: 6px;
+    }
+
+    #lista li img {
+        width: 30px;
+        height: 30px;
+    }
+
+    #PFPli {
+        position: static;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    #lista li a {
+        font-size: 0.76rem;
+        padding-inline: 4px;
+    }
+}
