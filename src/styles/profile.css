@@ -1,0 +1,255 @@
+#containerProfile {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    padding: calc(var(--nav-height) + 28px) 24px 44px;
+    background: var(--bg-soft);
+}
+
+#profileCard {
+    display: grid;
+    width: min(100%, 1080px);
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr);
+    align-self: flex-start;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+#cardLeft {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 36px 24px;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(114, 217, 187, 0.28), transparent 14rem),
+        var(--color-primary);
+    text-align: center;
+}
+
+#cardLeft img {
+    width: 148px;
+    height: 148px;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: var(--bg-soft);
+    object-fit: cover;
+}
+
+#cardLeft h2 {
+    margin-bottom: 4px;
+    color: #ffffff;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+#cardLeft p {
+    margin-top: 5px;
+    color: #ffffff;
+    font-size: 0.98rem;
+    overflow-wrap: anywhere;
+}
+
+#tempo {
+    opacity: 0.88;
+}
+
+#cardRight {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: clamp(22px, 4vw, 40px);
+    background: var(--bg);
+}
+
+#infoProfile {
+    display: grid;
+    gap: 12px;
+}
+
+.profileLine {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(90px, 0.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+}
+
+.profileLineLeft label {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.profileLineRight {
+    min-width: 0;
+}
+
+.profileLineRight input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text);
+    background: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profileLineRight input:focus {
+    border-color: var(--color-primary);
+    outline: 3px solid rgba(13, 127, 91, 0.18);
+    outline-offset: 1px;
+}
+
+#buttonsProfile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.button {
+    display: flex;
+    min-height: 46px;
+    flex: 1 1 150px;
+    align-items: stretch;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button a {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: inherit;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+#edit:hover {
+    background: var(--color-primary-hover);
+}
+
+#altSenha {
+    border-color: var(--border-strong);
+    background: var(--bg);
+}
+
+#altSenha a {
+    color: var(--color4);
+}
+
+#altSenha:hover {
+    border-color: var(--color-primary);
+    background: var(--bg-soft);
+}
+
+#excluir {
+    border-color: #fecaca;
+    background: var(--danger-bg);
+}
+
+#excluir a {
+    color: #991b1b;
+}
+
+#excluir:hover {
+    border-color: var(--danger);
+    background: #fee2e2;
+}
+
+@media (max-width: 760px) {
+    #containerProfile {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    #profileCard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #cardLeft {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 24px;
+        text-align: left;
+    }
+
+    #cardLeft img {
+        width: 112px;
+        height: 112px;
+        flex: 0 0 auto;
+    }
+
+    #cardRight {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    #containerProfile {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    #cardLeft {
+        gap: 14px;
+        padding: 20px 16px;
+    }
+
+    #cardLeft img {
+        width: 84px;
+        height: 84px;
+    }
+
+    #cardLeft p {
+        font-size: 0.88rem;
+    }
+
+    #cardRight {
+        padding: 18px 14px;
+    }
+
+    .profileLine {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 10px;
+    }
+
+    .button {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profileLineRight input,
+    .button {
+        transition: none;
+    }
+}

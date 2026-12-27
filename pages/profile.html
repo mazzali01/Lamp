@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp - Perfil do Usuário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../src/styles/global.css">
+    <link rel="stylesheet" href="../src/styles/nav.css">
+    <link rel="stylesheet" href="../src/styles/loading.css">
+    <link rel="stylesheet" href="../src/styles/profile.css">
+    <link rel="shortcut icon" type="image/png" href="/favicon.png">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+    <!-- Tela de Carregamento -->
+    <div class="loadingScreen">
+        <script type="module" src="../src/js/ui/importLoading.js"></script>
+    </div>
+
+    <!-- Cabeçalho -->
+    <div id="header">
+        <script type="module" src="../src/js/ui/importNav.js"></script>
+        <script type="module" src="../src/js/ui/nav.js"></script>
+    </div>
+
+    <main id="containerProfile" class="ui-page-main">
+        <div id="profileCard" class="ui-card">
+            <div id="cardLeft">
+                <img src="" alt="Foto do perfil" id="pfp">
+                <div>
+                    <h2 id="apLeft"></h2>
+                    <p id="emailLeft"></p>
+                    <p id="tempo"></p>
+                </div>
+            </div>
+
+            <div id="cardRight">
+                <div id="infoProfile">
+                    <div class="profileLine">
+                        <div class="profileLineLeft">
+                            <label for="nome">Nome</label>
+                        </div>
+                        <div class="profileLineRight">
+                            <input id="nome"></input>
+                        </div>
+                    </div>
+                    <div class="profileLine">
+                        <div class="profileLineLeft">
+                            <label for="apelido">Apelido</label>
+                        </div>
+                        <div class="profileLineRight">
+                            <input id="apelido"></input>
+                        </div>
+                    </div>
+                    <div class="profileLine">
+                        <div class="profileLineLeft">
+                            <label for="email">Email</label>
+                        </div>
+                        <div class="profileLineRight">
+                            <input id="email"></input>
+                        </div>
+                    </div>
+                    <div class="profileLine">
+                        <div class="profileLineLeft">
+                            <label for="telefone">Telefone</label>
+                        </div>
+                        <div class="profileLineRight">
+                            <input id="telefone"></input>
+                        </div>
+                    </div>
+                    <div class="profileLine">
+                        <div class="profileLineLeft">
+                            <label for="nasc">Nascimento</label>
+                        </div>
+                        <div class="profileLineRight">
+                            <input id="nasc"></input>
+                        </div>
+                    </div>
+                </div>
+                <div id="buttonsProfile">
+                    <div class="button" id="edit"><a href="">Editar</a>
+                    </div>
+                    <div class="button" id="altSenha"><a href="">Alterar Senha</a></div>
+                    <div class="button" id="excluir"><a href="">Excluir Perfil</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../src/js/firebase/excluir.js"></script>
+    <script type="module" src="../src/js/firebase/seg.js"></script>
+    <script type="module" src="../src/js/ui/inputFocus.js"></script>
+    <script type="module" src="../src/js/services/atualizarDados.js"></script>
+</body>
+
+</html>

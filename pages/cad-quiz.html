@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp - Cadastro de Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../src/styles/global.css">
+    <link rel="stylesheet" href="../src/styles/nav.css">
+    <link rel="stylesheet" href="../src/styles/cad-quiz.css">
+    <link rel="shortcut icon" type="image/png" href="/favicon.png">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+<body>
+
+    <div id="header">
+        <script type="module" src="../src/js/ui/importNav.js"></script>
+        <script type="module" src="../src/js/ui/nav.js"></script>
+    </div>
+    
+    <main class="container-geral ui-page-main">
+        <section class="card ui-card" aria-labelledby="form-title">
+            <h1 id="form-title">Criar questão</h1>
+
+            <form method="post">
+    
+                <p><label for="fonte">Fonte da questão</label><input type="text" name="fonte" id="fonte" placeholder="Fonte da Questão"></p>
+                <p><label for="enunciado">Enunciado da questão</label><input type="text" name="enunciado" id="enunciado" placeholder="Enunciado da Questão"></p>
+                <p><label for="comando">Comando da questão</label><input type="text" name="comando" id="comando" placeholder="Comando da Questão"></p>
+                <p><label for="exp">Explicação da resposta</label><input type="text" name="explicacao" id="exp" placeholder="Explicação da resposta"></p>
+
+                <!-- <p id="idfoto"><label id="label-file" for="foto">Escolher Foto</label><input type="file" name="foto" id="foto"  accept="image/*" ></p> -->
+                <p><label for="alt1">Alternativa A</label><input type="text" class="alt" id="alt1" placeholder="Alternativa A"></p>
+                <p><label for="alt2">Alternativa B</label><input type="text" class="alt" id="alt2" placeholder="Alternativa B"></p>
+                <p><label for="alt3">Alternativa C</label><input type="text" class="alt" id="alt3" placeholder="Alternativa C"></p>
+                <p><label for="alt4">Alternativa D</label><input type="text" class="alt" id="alt4" placeholder="Alternativa D"></p>
+                <p><label for="alt5">Alternativa E</label><input type="text" class="alt" id="alt5" placeholder="Alternativa E"></p>
+                <p><label for="listTopic">Tópico</label><input type="text" list="topic" placeholder="Selecione o Tópico" id="listTopic"></p>
+                <datalist id="topic">
+                    <option value="add">Adição</option>
+                    <option value="sub">Subtração</option>
+                    <option value="mult">Multiplicação</option>
+                    <option value="div">Divisão</option>
+                    <option value="pot">Potenciação</option>
+                    <option value="raiz">Raiz quadrada</option>
+                    <option value="porc">Porcentagem</option>
+                    <option value="frac">Frações</option>
+                    <option value="cart">Plano Cartesiano</option>
+                    
+                </datalist>
+    
+    
+                <p><label for="listDiff">Dificuldade</label><input type="text" list="diff" placeholder="Selecione a Dificuldade" id="listDiff"></p>
+                <datalist id="diff">
+                    <option value="Facil"></option>
+                    <option value="Medio"></option>
+                    <option value="Dificil"></option>
+                </datalist>
+    
+                <p><label for="resp">Resposta correta</label><input type="text" list="correct" id="resp" placeholder="Opção Correta"></p>
+                <datalist id="correct">
+                    <option value="a"></option>
+                    <option value="b"></option>
+                    <option value="c"></option>
+                    <option value="d"></option>
+                    <option value="e"></option>
+                </datalist>
+    
+                <p id="button"><input type="submit" value="Enviar" id="submit"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <script type="module" src="../src/js/services/cadQuiz.js"></script>
+    
+</body>
+</html>

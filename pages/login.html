@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../src/styles/global.css">
+    <link rel="stylesheet" href="../src/styles/nav.css">
+    <link rel="stylesheet" href="../src/styles/loading.css">
+    <link rel="stylesheet" href="../src/styles/login.css">
+    <link rel="shortcut icon" type="image/png" href="/favicon.png">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+        <!-- Tela de Carregamento -->
+        <div class="loadingScreen">
+            <script type="module" src="../src/js/ui/importLoading.js"></script>
+        </div>
+
+    <div id="header">
+        <script type="module" src="../src/js/ui/importNav.js"></script>
+        <script type="module" src="../src/js/ui/nav.js"></script>
+    </div>
+
+    <main class="container-login ui-page-main">
+        <div class="login ui-card">
+            <img src="../src/assets/img/newLampSF03.png" id="img_login" alt="">
+            <h3>Entre em Sua Conta!</h3>
+            <p>Estamos felizes em te ver novamente! </p>
+            <p>Retome sua aventura de onde você parou fazendo login</p>
+
+            <form action="" method="post" enctype="multipart/form-data">
+                <p><label for="email">Email</label><input type="text" name="email" id="email" placeholder="Email" autocomplete="email"></p>
+                <p><label for="senha">Senha</label><input type="password" name="senha" id="senha" placeholder="Senha" autocomplete="current-password"></p>
+                <p id="button"><input type="submit" value="Entrar" id="bt_login"></p>
+            </form>
+
+            <!-- <div>
+                <p>Ou</p>
+                <button id="loginWithGoogle"> <i class="fa-brands fa-google" ></i> Entrar com o Google</button>
+            </div> -->
+            <p>Não possui uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+            <p><a href="" id="altSenha">Esqueci minha senha</a></p>
+            <a class="home-link" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para a página inicial</a>
+        </div>
+    </main>
+    <script type="module">
+        import { sendPasswordResetEmail } from "firebase/auth";
+        import { auth } from "../src/js/firebase/config.js";
+
+
+        const altSenha = document.getElementById('altSenha');
+        altSenha.addEventListener('click', (e) =>{
+            const user = auth.currentUser;
+            const email = prompt('insira o seu email aqui:');
+
+
+            e.preventDefault();
+            sendPasswordResetEmail(auth, email).then(() => {
+                alert("enviamos um email de alteração de senha para você");
+            }).catch((error) => {
+                console.log("Erro ao enviar email de alteração de senha: " + error.message);
+            })
+        });
+    </script>
+
+    <script type="module" src="../src/js/firebase/login.js"></script>
+</body>
+
+</html>

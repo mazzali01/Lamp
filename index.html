@@ -1,177 +1,366 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lamp</title>
-    <link rel="stylesheet" href="public/style.css">
+    <title>Lamp — O Lugar Ideal Para Seus Estudos</title>
+    <meta name="description" content="Lampify Academy: transforme seus estudos com sistema de XP, níveis, comunidade colaborativa e perguntas catalogadas por tópico e dificuldade.">
+    <link rel="shortcut icon" type="image/png" href="/favicon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" type="image/png" href="public/assets/newLampSF05.png">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/src/styles/home.css">
 </head>
 
 <body>
     <!-- Cabeçalho -->
-    <div id="nav">
-        <input type="button" id="dm">
-        <label for="dm">
-            <a href="index.html">
-                <p id="inicio">Lamp</p>
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand" aria-label="Lamp — Início">
+                <span class="brand-mark" aria-hidden="true">
+                    <i class="fa-regular fa-lightbulb"></i>
+                </span>
+                <span class="brand-name">Lamp</span>
             </a>
-        </label>
-        <ul id="lista">
-            <li><a href="#about-us">Sobre nós</a></li>
-            <li><a href="#features">Funcionalidades</a></li>
-            <li><a href="#mvv">MVV</a></li>
-            <li><a href="#contacts">Contatos</a></li>
-            <li id="login"><a href="public/login.html">Login</a></li>
-        </ul>
-    </div>
 
-    <!-- Conteúdo principal -->
-    <div class="container1">
-        <div class="box-1">
-            <h1>Lamp:</h1>
-            <h2>O Lugar Ideal Para Seus Estudos</h2>
-            <p>Lampify Academy chega para simplificar essa jornada, tornando-a mais eficaz,
-                motivadora e prazerosa.</p>
+            <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navMenu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
 
-            <div id="button">
-                <a href="public/cadastro.html">Comece Já</a>
-            </div>
+            <nav class="nav-menu" id="navMenu" aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a href="#features">Funcionalidades</a></li>
+                    <li><a href="#about-us">Sobre nós</a></li>
+                    <li><a href="#mvv">MVV</a></li>
+                    <li><a href="#contacts">Contatos</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="pages/login.html" class="btn btn-nav-ghost">Login</a>
+                            <a href="pages/cadastro.html" class="btn btn-primary btn-sm">Comece já</a>
+                </div>
+            </nav>
         </div>
+    </header>
 
-        <div class="logo">
-            <img src="public/assets/lamp2semfundo.png" alt="" id="imgLogo">
-        </div>
-    </div>
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">
+                        <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                        Lampify Academy
+                    </span>
+                    <h1>Lamp: <span class="text-accent">o lugar ideal</span> para seus estudos</h1>
+                    <p class="hero-lead">
+                        Simplifique sua rotina de aprendizagem com uma jornada mais eficaz,
+                        motivadora e prazerosa — no seu próprio ritmo.
+                    </p>
 
-    <!-- Recursos -->
-    <div class="container-features" id="features">
-        <div class="features">
-            <div class="feature">
-                <img src="public/assets/achievement_4047959.png" alt="">
-                <h2>Sistema de Recompensas</h2>
-                <p>Aqui, aprender se torna uma aventura. O sistema de recompensas e níveis motiva os estudantes
-                    com XP e prêmios à medida que avançam. A comunidade diversificada colabora em projetos e
-                    competições, tornando o aprendizado envolvente.</p>
+                    <div class="hero-actions">
+                        <a href="pages/cadastro.html" class="btn btn-primary btn-lg">
+                            Comece já
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="#features" class="btn btn-outline btn-lg">Ver funcionalidades</a>
+                    </div>
+
+                    <ul class="hero-highlights">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sistema de XP e níveis</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Quizzes por dificuldade</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Comunidade colaborativa</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-backdrop" aria-hidden="true"></div>
+                    <img src="/src/assets/img/lamp2semfundo.png" alt="Ilustração do mascote Lamp" class="hero-img">
+                </div>
             </div>
+        </section>
 
-            <div class="feature">
-                <img src="public/assets/community_3010762.png" alt="">
-                <h2>Comunidade</h2>
-                <p>Uma comunidade diversa e colaborativa. Os perfis personalizados conectam estudantes com
-                    interesses semelhantes, promovendo projetos conjuntos e competições saudáveis.</p>
+        <!-- Funcionalidades -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Funcionalidades</span>
+                    <h2>Tudo o que você precisa para estudar com constância</h2>
+                    <p>Gamificação, prática direcionada e troca entre estudantes em um só lugar.</p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="card feature-card reveal">
+                        <div class="feature-icon">
+                            <img src="/src/assets/img/achievement_4047959.png" alt="Ícone de troféu representando recompensas">
+                        </div>
+                        <h3>Sistema de Recompensas</h3>
+                        <p>
+                            Aprender se torna uma aventura. Ganhe XP e prêmios à medida que evolui
+                            nos níveis e mantenha a motivação em alta em projetos e competições.
+                        </p>
+                    </article>
+
+                    <article class="card feature-card reveal">
+                        <div class="feature-icon">
+                            <img src="/src/assets/img/community_3010762.png" alt="Ícone representando a comunidade de estudantes">
+                        </div>
+                        <h3>Comunidade</h3>
+                        <p>
+                            Uma comunidade diversa e colaborativa. Perfis personalizados conectam
+                            estudantes com interesses semelhantes para projetos conjuntos e desafios saudáveis.
+                        </p>
+                    </article>
+
+                    <article class="card feature-card reveal">
+                        <div class="feature-icon">
+                            <img src="/src/assets/img/magic-book_12844163.png" alt="Ícone de livro representando perguntas catalogadas">
+                        </div>
+                        <h3>Perguntas Catalogadas</h3>
+                        <p>
+                            Questões organizadas por tópico e nível de dificuldade para você focar
+                            exatamente no conteúdo que precisa e estudar com muito mais eficiência.
+                        </p>
+                    </article>
+                </div>
             </div>
-            <div class="feature">
+        </section>
 
-                <img src="public/assets/magic-book_12844163.png" alt="">
-                <h2>Perguntas Catalogadas</h2>
-                <p>Contamos com perguntas catalogadas por tópico e dificuldade. Essa funcionalidade permite
-                    ao usuário acessar o conteúdo que interessa a ele, tornando o estudo mais eficiente.</p>
+        <!-- Sobre nós / Transforme seus estudos -->
+        <section class="section section-mint" id="about-us">
+            <div class="container about-grid">
+                <div class="about-media reveal">
+                    <img src="/src/assets/img/business-img.png" alt="Ilustração de evolução nos estudos com o Lamp">
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="section-tag">Sobre nós</span>
+                    <h2>Transforme seus estudos em uma experiência envolvente</h2>
+                    <p>
+                        O Lamp nasceu para tirar o peso da rotina tradicional de estudos.
+                        Combinando progressão por XP, prática catalogada e autonomia real,
+                        cada sessão vira um passo visível na sua evolução.
+                    </p>
+
+                    <ul class="about-list">
+                        <li>
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                            <span>Progresso gamificado com recompensas que reconhecem seu esforço.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                            <span>Conteúdos filtrados por tema e dificuldade para ir direto ao ponto.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-users" aria-hidden="true"></i>
+                            <span>Ambiente colaborativo feito para aprender junto com outros estudantes.</span>
+                        </li>
+                    </ul>
+
+                    <a href="pages/cadastro.html" class="btn btn-primary">Criar minha conta</a>
+                </div>
             </div>
-        </div>
+        </section>
 
-    </div>
+        <!-- Missão, Visão e Valores -->
+        <section class="section" id="mvv">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Nossa Essência</span>
+                    <h2>Missão, Visão e Valores</h2>
+                    <p>
+                        Os princípios que representam o espírito da Lampify Academy e guiam
+                        nossos objetivos acadêmicos e profissionais.
+                    </p>
+                </div>
 
-    <div class="container-transEstudos">
-        <div class="transformeEstudos">
-            <img src="public/assets/business-img.png" alt="">
-            <div class="txtTransEstudos">
-                <h2>Transforme Seus Estudos</h2>
-                <p>O Lamp é uma plataforma inovadora que transforma o aprendizado em uma experiência envolvente e
-                    recompensadora. Ela utiliza um sistema de recompensas e níveis para motivar os estudantes,
-                    oferecendo XP à medida que avançam em seus estudos.</p>
+                <div class="mvv-grid">
+                    <article class="card mvv-card reveal">
+                        <div class="mvv-icon" aria-hidden="true">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3>Missão</h3>
+                        <p>
+                            Incentivar, nutrir e impulsionar o desempenho acadêmico dos estudantes.
+                            Acreditamos que o conhecimento é a chave para o crescimento pessoal e
+                            profissional, iluminando o caminho com recursos, orientação e apoio para
+                            que cada aluno alcance seu potencial.
+                        </p>
+                    </article>
+
+                    <article class="card mvv-card reveal">
+                        <div class="mvv-icon" aria-hidden="true">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3>Visão</h3>
+                        <p>
+                            Estabelecer-nos como referência na área de estudos, oferecendo uma
+                            experiência única e incentivadora que vai além da educação tradicional.
+                            Queremos ser reconhecidos pela abordagem lúdica que torna aprender
+                            uma jornada envolvente e enriquecedora.
+                        </p>
+                    </article>
+
+                    <article class="card mvv-card reveal">
+                        <div class="mvv-icon" aria-hidden="true">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3>Valores</h3>
+                        <p>
+                            Valorizamos acima de tudo a autonomia dos estudantes sobre a própria
+                            aprendizagem, permitindo que cada pessoa defina seu ritmo de progresso.
+                            Nossa base é a confiança e o empoderamento para formar autodidatas
+                            protagonistas da própria trajetória.
+                        </p>
+                    </article>
+                </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    
-
-    <!-- Missão, Visão, Valores -->
-    <div class="container-mvv" id="mvv">
-        <div class="descrMVV">
-            <h2>Missão, Visão e Valores</h2>
-            <p>Apresentamos a seguir nossa missão, visão e valores, que representam o espirito de nossa empresa, nossas
-                motivações e objetivos tanto pessoais quanto profissionais</p>
-        </div>
-        <div class="mvvs">
-            <div class="mvv">
-                <h2>Missão</h2>
-                <p>Nosso compromisso é dedicar nossos esforços para incentivar, nutrir e impulsionar o desempenho
-                    acadêmico dos estudantes. Acreditamos que o conhecimento é a chave para o crescimento pessoal e
-                    profissional, e nossa missão é iluminar o caminho dos estudantes, fornecendo recursos, orientação e
-                    apoio que os capacitem a alcançar seus objetivos e desdobrar todo o seu potencial.</p>
+        <!-- CTA Final -->
+        <section class="section cta-section">
+            <div class="container">
+                <div class="cta-banner reveal">
+                    <div>
+                        <h2>Pronto para acender sua próxima conquista?</h2>
+                        <p>Entre agora no Lamp e comece a acumular XP com quizzes e desafios feitos para o seu nível.</p>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="pages/cadastro.html" class="btn btn-cta-light btn-lg">Comece já</a>
+                        <a href="pages/login.html" class="btn btn-cta-ghost btn-lg">Já tenho conta</a>
+                    </div>
+                </div>
             </div>
-            <div class="mvv">
-                <h2>Visão</h2>
-                <p>Nossa visão é estabelecer-nos como uma referência incontestável na área dos estudos, destacando-nos
-                    por proporcionar uma experiência de aprendizado única e incentivadora, que transcende os limites da
-                    educação tradicional. Buscamos ser reconhecidos por nossa abordagem lúdica, que torna a aquisição de
-                    conhecimento uma jornada emocionante e enriquecedora.
+        </section>
+    </main>
 
+    <!-- Rodapé -->
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="/src/assets/img/newLampSFW.png" alt="Logo branca do Lamp">
+                <p>
+                    Plataforma de estudos gamificada da Lampify Academy — aprenda com
+                    autonomia, prática organizada e comunidade.
                 </p>
             </div>
-            <div class="mvv">
-                <h2>Valores</h2>
-                <p>Em nossa jornada, valorizamos acima de tudo a autonomia dos estudantes em relação aos seus próprios
-                    estudos. Acreditamos que a capacidade de aprender e evoluir deve estar nas mãos de cada aluno,
-                    permitindo que eles determinem seu próprio ritmo de progresso. Nossa abordagem é fundamentada na
-                    confiança e no empoderamento, incentivando os estudantes a se tornarem autodidatas e a assumirem a
-                    responsabilidade por seu desenvolvimento educacional.
-                </p>
-            </div>
-        </div>
-    </div>
 
-
-    <!--Rodapé-->
-    <div class="container-footer" id="contacts">
-        <div class="footer1">
-            <div class="imgFooter">
-                <img src="public/assets/newLampSFW.png" alt="">
-            </div>
-            <div class="contatos">
+            <div class="footer-col">
                 <h3>Contate-nos</h3>
-                <div class="contato">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <a href="https://chat.whatsapp.com/GoUW7zLeEXZ6SuuGC8Uhwu" target="_blank">Whatsapp</a>
-                </div>
-                <div class="contato">
-                    <i class="fa-brands fa-discord"></i>
-                    <a href="https://discord.com/invite/tNrA7kr5" target="_blank">Discord</a>
-                </div>
-                <div class="contato">
-                    <i class="fa-brands fa-instagram"></i>
-                    <a href="https://www.instagram.com/lampifyacademy/" target="_blank">Instagram</a>
-                </div>
+                <ul>
+                    <li>
+                        <a href="https://chat.whatsapp.com/GoUW7zLeEXZ6SuuGC8Uhwu" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            WhatsApp
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://discord.com/invite/tNrA7kr5" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                            Discord
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/lampifyacademy/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            Instagram
+                        </a>
+                    </li>
+                </ul>
             </div>
 
-            <div class="contatos">
+            <div class="footer-col">
                 <h3>Associações</h3>
-                <div class="contato">
-                    <i class="fa-brands fa-google"></i>
-                    <a href="https://firebase.google.com/?hl=pt" target="_blank">Firebase</a>
-                </div>
-                <div class="contato">
-                    <i class="fa-brands fa-github"></i>
-                    <a href="https://github.com/" target="_blank">Github</a>
-                </div>
+                <ul>
+                    <li>
+                        <a href="https://firebase.google.com/?hl=pt" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-google" aria-hidden="true"></i>
+                            Firebase
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            GitHub
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
-        <div class="footer2">
-            <p>Criado por</p>
-            <a href="https://www.instagram.com/lampifyacademy/">Lampify Academy</a>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>Criado por <a href="https://www.instagram.com/lampifyacademy/" target="_blank" rel="noopener noreferrer">Lampify Academy</a></p>
+                <a href="pages/login.html">Acessar plataforma</a>
+            </div>
         </div>
+    </footer>
 
-    </div>
+    <script>
+        (function () {
+            const header = document.getElementById("siteHeader");
+            const toggle = document.getElementById("navToggle");
+            const menu = document.getElementById("navMenu");
+            const toggleIcon = toggle.querySelector("i");
 
+            function setMenuOpen(open) {
+                menu.classList.toggle("is-open", open);
+                toggle.setAttribute("aria-expanded", String(open));
+                toggle.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+                toggleIcon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+            }
+
+            toggle.addEventListener("click", () => {
+                setMenuOpen(!menu.classList.contains("is-open"));
+            });
+
+            menu.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => setMenuOpen(false));
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!header.contains(event.target) && menu.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && menu.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                }
+            });
+
+            const onScroll = () => {
+                header.classList.toggle("is-scrolled", window.scrollY > 12);
+            };
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+
+            // Revelação suave ao rolar a página
+            const reveals = document.querySelectorAll(".reveal");
+            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("reveal-ready");
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("is-visible");
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+                );
+                reveals.forEach((el) => observer.observe(el));
+            }
+        })();
+    </script>
 </body>
 
 </html>
