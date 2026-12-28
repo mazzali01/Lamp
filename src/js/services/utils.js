@@ -22,20 +22,13 @@ export function getSelected() {
     return answer;
 }
 
-export function getDados(ref) {
-    return new Promise((resolve, reject) => {
-        onValue(ref, (snapshot) => {
-            const dados = snapshot.val();
-            if (dados) {
-                resolve(dados);
-            } else {
-                reject(new Error('Dados não encontrados'));
-                console.log("Dados não encontrados");
-            }
-        }, (error) => {
-            reject(error);
-            console.log(reject(error));
-        });
+import { get } from "firebase/database";
+
+export function getDados(dataRef) {
+    return get(dataRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            return snapshot.val();
+        }
+        throw new Error("Dados não encontrados");
     });
 }
-

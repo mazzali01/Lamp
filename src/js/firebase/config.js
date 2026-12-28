@@ -5,13 +5,13 @@ import { getStorage } from "firebase/storage";
 
 // Firebase client configuration. It can move to import.meta.env.VITE_FIREBASE_* secrets in CI later.
 const firebaseConfig = {
-    apiKey: "AIzaSyBfJuEDQ7KIPO_feHPmtY4DXRPP-ZqpmVY",
-    authDomain: "lamp-7fb6e.firebaseapp.com",
-    databaseURL: "https://lamp-7fb6e-default-rtdb.firebaseio.com",
-    projectId: "lamp-7fb6e",
-    storageBucket: "lamp-7fb6e.appspot.com",
-    messagingSenderId: "816320075310",
-    appId: "1:816320075310:web:2ba343469b2ade2886f1bf"
+  apiKey: "AIzaSyCVdQe1bC1rlAWM3PtJeBXMI0JiYA-xxFs",
+  authDomain: "lamp-portfolio-luna.firebaseapp.com",
+  databaseURL: "https://lamp-portfolio-luna-default-rtdb.firebaseio.com",
+  projectId: "lamp-portfolio-luna",
+  storageBucket: "lamp-portfolio-luna.firebasestorage.app",
+  messagingSenderId: "739997216396",
+  appId: "1:739997216396:web:cb48086875204afa6355a9"
 };
 
 export const app = initializeApp(firebaseConfig);
