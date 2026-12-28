@@ -1,4 +1,5 @@
 
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./config.js";
 
 const button = document.getElementById('bt_login');
@@ -32,6 +33,8 @@ function loginUser(auth, userEmail, userSenha){
             console.error("Erro ao realizar o login: " + error);
             if(error.code == 'auth/invalid-credential' ){
                 alert("Email ou senha incorreto, tente novamente")
+            } else {
+                alert("Não foi possível entrar. Verifique sua conexão e tente novamente.");
             }
             email.value = '';
             senha.value = '';
