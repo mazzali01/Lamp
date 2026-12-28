@@ -2,6 +2,7 @@
     <html lang="pt-br">
 
     <head>
+        <script>try{var t=localStorage.getItem('lamp-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Lamp - Dashboard</title>
@@ -16,10 +17,9 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
             crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+        <script type="module" src="../src/js/ui/theme.js"></script>
     </head>
 
     <body>
@@ -36,7 +36,8 @@
         <div class="content ui-page-main">
             <div class="topics">
                 <div id="newTask" class="topic">
-                    <h1 id="welcome">Bem vindo de volta ao Lamp,      </h1>
+                    <div class="hero-pill"><span></span> Central de Estudos</div>
+                    <h1 id="welcome">Bem vindo de volta ao Lamp</h1>
                     <p>Está pronto para retomar seus estudos matemáticos?</p>
                     <div id="button">
                         <a href="courses.html">Iniciar atividade</a>
@@ -62,33 +63,56 @@
                 </div>
 
                 <div id="taskDone" class="topic">
-                    <div>
-                        <p>Atividades concluídas:</p>
+                    <article class="kpi-card">
+                        <div class="kpi-heading">
+                            <span>Atividades concluídas</span>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        </div>
                         <p id="numTasks"></p>
-                    </div>
-                    <div>
-                        <p>Lumens:</p>
+                    </article>
+                    <article class="kpi-card">
+                        <div class="kpi-heading">
+                            <span>Lumens</span>
+                            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                        </div>
                         <p id="numLumens"></p>
-                    </div>
+                    </article>
                 </div>
 
                 <div id="media" class="topic">
-                    <h1>Desempenho geral</h1>
-                    <div class="canvas-box" id='donut-canvas'>
+                    <div class="card-heading">
+                        <h1>Desempenho geral</h1>
+                        <span class="chart-pill">Precisão</span>
+                    </div>
+                    <div class="chart-box chart-box--doughnut" id="donut-canvas">
                         <canvas id="hits" width="300" height="150"></canvas>
+                        <div class="hits-center" aria-live="polite">
+                            <strong id="hitsPercent">0%</strong>
+                            <span>acertos</span>
+                        </div>
+                    </div>
+                    <div class="chart-legend" aria-label="Legenda do desempenho">
+                        <span><i class="legend-acertos"></i>Acertos</span>
+                        <span><i class="legend-erros"></i>Erros</span>
                     </div>
                 </div>
 
                 <div id="mediaSubjects" class="topic">
-                    <h1>Progresso semanal</h1>
-                    <div class="canvas-box">
+                    <div class="card-heading">
+                        <h1>Progresso semanal</h1>
+                        <span class="chart-pill">Últimas 3 semanas</span>
+                    </div>
+                    <div class="chart-box chart-box--line">
                         <canvas id="advances" width="400" height="80"></canvas>
                     </div>
                 </div>
 
                 <div id="development" class="topic">
-                    <h1>Melhores tópicos</h1>
-                    <div class="canvas-box" id="canvas-3">
+                    <div class="card-heading">
+                        <h1>Melhores tópicos</h1>
+                        <span class="chart-pill">Ranking</span>
+                    </div>
+                    <div class="chart-box chart-box--bar" id="canvas-3">
                         <canvas id="qnt-topic" width="400" height="100"></canvas>
                     </div>
                 </div>

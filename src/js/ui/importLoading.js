@@ -3,16 +3,16 @@ import { onAuthStateChanged } from "firebase/auth";
 import { bd, auth } from "../firebase/config.js";
 import getDados from "../services/getDados.js";
 
+const lampLogo = `${import.meta.env.BASE_URL}assets/newLampSF01.png`;
+
 // Função para exibir a tela de loading
 function showLoadingScreen() {
     fetch(`${import.meta.env.BASE_URL}components/loading.html`)
         .then(response => response.text())
         .then(data => {
-            document.querySelector('.loadingScreen').innerHTML = data;
-            const logo = document.querySelector('.loadingScreen .image img');
-            if (logo) {
-                logo.src = new URL('../../assets/img/newLampSFW.png', import.meta.url).href;
-            }
+            const loadingScreen = document.querySelector(".loadingScreen");
+            loadingScreen.innerHTML = data;
+            loadingScreen.querySelector(".loading-logo").src = lampLogo;
             document.body.classList.add('no-scroll'); // Adiciona a classe no-scroll ao body
         })
         .catch(error => {

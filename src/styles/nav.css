@@ -21,16 +21,44 @@ body {
     min-height: var(--nav-height, 68px);
     height: auto;
     padding: 10px clamp(14px, 3vw, 28px);
-    background: #35c594;
-    box-shadow: 0 4px 18px rgba(13, 15, 54, 0.12);
+    background: linear-gradient(135deg, rgba(53, 197, 148, 0.92), rgba(16, 172, 132, 0.90));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 10px 30px -12px rgba(13, 15, 54, 0.25);
+    backdrop-filter: blur(16px) saturate(150%);
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
 }
 
-#nav > input {
-    display: none;
+:root[data-theme="dark"] #nav {
+    background: rgba(24, 41, 69, 0.86);
+    border-bottom: 1px solid rgba(53, 197, 148, 0.30);
+    box-shadow: 0 12px 34px -16px rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(14px);
+}
+
+#nav > input { display: none; }
+
+.theme-toggle {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: transform .25s var(--ease-fluid), background-color .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(8deg) scale(1.04);
+    border-color: rgba(255,255,255,.55);
+    background: rgba(255,255,255,.20);
 }
 
 #nav label {
@@ -43,20 +71,59 @@ body {
 }
 
 #inicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: #ffffff;
     font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: -0.02em;
     padding: 6px 14px;
-    border: 1.5px solid rgba(255, 255, 255, 0.8);
-    border-radius: 10px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
+}
+
+#inicio .nav-logo {
+    width: auto;
+    height: 32px;
+    object-fit: contain;
+}
+
+:root[data-theme="dark"] #inicio {
+    color: var(--text);
+    background: rgba(53, 197, 148, 0.10);
+}
+
+:root[data-theme="dark"] #lista li a {
+    color: #f3faf8;
+}
+
+:root[data-theme="dark"] #lista li a:hover {
+    color: #f3faf8;
+    background: rgba(53, 197, 148, 0.10);
+}
+
+:root[data-theme="light"] #lista li a {
+    color: #f3faf8;
+}
+
+:root[data-theme="dark"] #nav .theme-toggle {
+    border-color: rgba(53,197,148,.34);
+    color: var(--color-accent);
+    background: rgba(53,197,148,.08);
+}
+
+:root[data-theme="light"] #nav .theme-toggle {
+    color: #ffffff;
 }
 
 #inicio:hover {
     background-color: rgba(255, 255, 255, 0.16);
-    border-color: #ffffff;
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
 }
 
 #lista {
@@ -79,18 +146,20 @@ body {
 #lista li a {
     display: inline-flex;
     align-items: center;
-    color: #ffffff;
+    color: #f3faf8;
     font-size: 0.95rem;
     font-weight: 600;
     padding: 8px 10px;
-    border-radius: 8px;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    border-radius: 999px;
+    padding: 8px 16px;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
     cursor: pointer;
 }
 
 #lista li a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #f3faf8;
+    transform: translateY(-2px);
 }
 
 #lista li img {
@@ -99,6 +168,12 @@ body {
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    transition: transform 0.25s var(--ease-fluid, ease);
+}
+
+#lista li img:hover {
+    transform: scale(1.06);
 }
 
 #PFPli {
