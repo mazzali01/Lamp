@@ -110,18 +110,15 @@ btnCadastro.addEventListener('click', async function(e) {
             displayName: apelido.value
         });
 
-        if (croppedBlob) {
-            editFile(croppedBlob);
-            await setPFP(user);
-        } else if (file === null) {
-            const defaultPhotoPath = getDefaultPhoto();
-            const response = await fetch(defaultPhotoPath);
-            const blob = await response.blob();
-            editFile(blob);
-            await setPFP(user);
-        } else {
-            await setPFP(user);
-        }
+        await set(ref(bd, 'user/' + user.uid), {
+            Apelido: apelido.value,
+            Nome: nome.value,
+            Email: email.value,
+            Telefone: tel.value,
+            Nascimento: dataNasc.value,
+            Lumens: 0,
+            Avatar: 'default'
+        });
 
         await sendEmailVerification(user);
         alert('Enviamos um email de verificação de conta para você');
