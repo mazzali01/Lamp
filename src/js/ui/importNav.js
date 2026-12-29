@@ -1,4 +1,3 @@
-
 import { initNav } from './nav.js';
 
 const lampLogo = `${import.meta.env.BASE_URL}assets/newLampSF01.png`;
@@ -9,9 +8,13 @@ fetch(`${import.meta.env.BASE_URL}components/nav.html`)
         return response.text();
     })
     .then(data => {
-        document.getElementById('header').innerHTML = data;
-        const nav = document.getElementById("nav");
-        nav.querySelector(".nav-logo").src = lampLogo;
+        const header = document.getElementById('header');
+        if (!header) return;
+        header.innerHTML = data;
+
+        const logoImg = document.querySelector('#nav .nav-logo, #nav img');
+        if (logoImg) logoImg.src = lampLogo;
+
         initNav();
     })
     .catch(error => console.error("Erro ao carregar a navbar:", error));
