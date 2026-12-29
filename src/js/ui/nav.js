@@ -1,9 +1,11 @@
 import { auth } from "../firebase/config.js";
 import { getPFP } from "../services/getPFP.js";
+import { initThemeToggle } from "./theme.js";
 
 export function initNav() {
     const list = document.getElementById("lista");
     if (!list) return;
+    initThemeToggle();
 
     auth.onAuthStateChanged((user) => {
         if (user) {

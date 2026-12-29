@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lamp — O Lugar Ideal Para Seus Estudos</title>
     <meta name="description" content="Lampify Academy: transforme seus estudos com sistema de XP, níveis, comunidade colaborativa e perguntas catalogadas por tópico e dificuldade.">
+    <script>try{var t=localStorage.getItem('lamp-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
     <link rel="shortcut icon" type="image/png" href="/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/src/styles/global.css">
     <link rel="stylesheet" href="/src/styles/home.css">
 </head>
 
@@ -23,7 +25,7 @@
         <div class="container nav-inner">
             <a href="index.html" class="brand" aria-label="Lamp — Início">
                 <span class="brand-mark" aria-hidden="true">
-                    <i class="fa-regular fa-lightbulb"></i>
+                    <img src="/assets/newLampSF01.png" alt="">
                 </span>
                 <span class="brand-name">Lamp</span>
             </a>
@@ -42,7 +44,10 @@
                 </ul>
                 <div class="nav-actions">
                     <a href="pages/login.html" class="btn btn-nav-ghost">Login</a>
-                            <a href="pages/cadastro.html" class="btn btn-primary btn-sm">Comece já</a>
+                    <a href="pages/cadastro.html" class="btn btn-primary btn-sm">Comece já</a>
+                    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema">
+                        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    </button>
                 </div>
             </nav>
         </div>
@@ -81,7 +86,8 @@
 
                 <div class="hero-visual">
                     <div class="visual-backdrop" aria-hidden="true"></div>
-                    <img src="/src/assets/img/lamp2semfundo.png" alt="Ilustração do mascote Lamp" class="hero-img">
+                    <img src="/assets/lamp2Bsemfundo.png" alt="Ilustração do mascote Lamp" class="hero-img lampify-logo-dark">
+                    <img src="/assets/lamp2semfundo.png" alt="Ilustração do mascote Lamp" class="hero-img lampify-logo-light">
                 </div>
             </div>
         </section>
@@ -244,7 +250,8 @@
     <footer class="site-footer" id="contacts">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <img src="/src/assets/img/newLampSFW.png" alt="Logo branca do Lamp">
+                <img class="lampify-logo-dark" src="/assets/lamp2Bsemfundo.png" alt="Logo da Lampify">
+                <img class="lampify-logo-light" src="/assets/lamp2semfundo.png" alt="Logo da Lampify">
                 <p>
                     Plataforma de estudos gamificada da Lampify Academy — aprenda com
                     autonomia, prática organizada e comunidade.
@@ -302,6 +309,7 @@
         </div>
     </footer>
 
+    <script type="module" src="/src/js/ui/theme.js"></script>
     <script>
         (function () {
             const header = document.getElementById("siteHeader");

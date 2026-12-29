@@ -2,6 +2,7 @@
 <html lang="pt-br">
 
 <head>
+    <script>try{var t=localStorage.getItem('lamp-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lamp - Login</title>
@@ -17,6 +18,7 @@
     <link rel="stylesheet" href="../src/styles/login.css">
     <link rel="shortcut icon" type="image/png" href="/favicon.png">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="module" src="../src/js/ui/theme.js"></script>
 </head>
 
 <body>
@@ -31,26 +33,31 @@
     </div>
 
     <main class="container-login ui-page-main">
-        <div class="login ui-card">
-            <img src="../src/assets/img/newLampSF03.png" id="img_login" alt="">
-            <h3>Entre em Sua Conta!</h3>
-            <p>Estamos felizes em te ver novamente! </p>
-            <p>Retome sua aventura de onde você parou fazendo login</p>
+        <section class="auth-shell" aria-label="Acesso ao Lamp">
+            <aside class="auth-visual" aria-label="Bem-vindo ao Lamp">
+                <div class="auth-visual-copy">
+                    <img src="../assets/newLampSF01.png" id="img_login" class="login-logo-dark" alt="">
+                    <h1>Transforme estudo em progresso.</h1>
+                    <p>Retome seus desafios e acompanhe sua evolução em um só lugar.</p>
+                </div>
+                <div class="auth-orbit" aria-hidden="true"><span></span><i></i></div>
+            </aside>
+            <div class="login ui-card">
+                <h3>Entre em Sua Conta!</h3>
+                <p>Estamos felizes em te ver novamente! </p>
+                <p>Retome sua aventura de onde você parou fazendo login</p>
 
-            <form action="" method="post" enctype="multipart/form-data">
-                <p><label for="email">Email</label><input type="text" name="email" id="email" placeholder="Email" autocomplete="email"></p>
-                <p><label for="senha">Senha</label><input type="password" name="senha" id="senha" placeholder="Senha" autocomplete="current-password"></p>
-                <p id="button"><input type="submit" value="Entrar" id="bt_login"></p>
-            </form>
+                <form action="" method="post" enctype="multipart/form-data">
+                    <p><label for="email">Email</label><input type="text" name="email" id="email" placeholder="Email" autocomplete="email"></p>
+                    <p><label for="senha">Senha</label><input type="password" name="senha" id="senha" placeholder="Senha" autocomplete="current-password"></p>
+                    <p id="button"><input type="submit" value="Entrar" id="bt_login"></p>
+                </form>
 
-            <!-- <div>
-                <p>Ou</p>
-                <button id="loginWithGoogle"> <i class="fa-brands fa-google" ></i> Entrar com o Google</button>
-            </div> -->
-            <p>Não possui uma conta? <a href="cadastro.html">Cadastre-se</a></p>
-            <p><a href="" id="altSenha">Esqueci minha senha</a></p>
-            <a class="home-link" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para a página inicial</a>
-        </div>
+                <p>Não possui uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+                <p><a href="" id="altSenha">Esqueci minha senha</a></p>
+                <a class="home-link" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para a página inicial</a>
+            </div>
+        </section>
     </main>
     <script type="module">
         import { sendPasswordResetEmail } from "firebase/auth";

@@ -4,7 +4,13 @@
     min-height: 100vh;
     justify-content: center;
     padding: calc(var(--nav-height) + 28px) 24px 44px;
-    background: var(--bg-soft);
+    background: transparent;
+}
+
+:root[data-theme="light"] #profileCard {
+    border-color: var(--border);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-md), var(--inner-highlight);
 }
 
 #profileCard {
@@ -14,6 +20,11 @@
     align-self: flex-start;
     margin: 0 auto;
     overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(18px) saturate(140%);
+    animation: lampRise .55s var(--ease-fluid) both;
 }
 
 #cardLeft {
@@ -25,9 +36,11 @@
     gap: 16px;
     padding: 36px 24px;
     color: #ffffff;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 50% 10%, rgba(114, 217, 187, 0.28), transparent 14rem),
-        var(--color-primary);
+        radial-gradient(circle at 50% 10%, rgba(53,197,148,.30), transparent 14rem),
+        radial-gradient(circle at 100% 80%, rgba(34,211,182,.14), transparent 12rem),
+        linear-gradient(135deg, #090e26 0%, #102544 58%, #0c4d45 100%);
     text-align: center;
 }
 
@@ -38,6 +51,7 @@
     border-radius: 50%;
     background: var(--bg-soft);
     object-fit: cover;
+    box-shadow: 0 0 0 5px rgba(114,217,187,.20), 0 18px 34px -18px rgba(53,197,148,.75);
 }
 
 #cardLeft h2 {
@@ -67,7 +81,7 @@
     justify-content: center;
     gap: 22px;
     padding: clamp(22px, 4vw, 40px);
-    background: var(--bg);
+    background: var(--glass-bg);
 }
 
 #infoProfile {
@@ -84,7 +98,7 @@
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    background: var(--bg-soft);
+    background: var(--bg-elevated);
 }
 
 .profileLineLeft label {
@@ -100,10 +114,10 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid transparent;
+    border: 1.5px solid transparent;
     border-radius: 8px;
     color: var(--text);
-    background: #ffffff;
+    background: var(--glass-bg);
     font-family: var(--font-sans);
     font-size: 1rem;
     overflow-wrap: anywhere;
@@ -176,12 +190,12 @@
 }
 
 #excluir a {
-    color: #991b1b;
+    color: var(--danger);
 }
 
 #excluir:hover {
     border-color: var(--danger);
-    background: #fee2e2;
+    background: var(--danger-bg);
 }
 
 @media (max-width: 760px) {

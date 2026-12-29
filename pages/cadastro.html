@@ -2,6 +2,7 @@
 <html lang="pt-br">
 
 <head>
+    <script>try{var t=localStorage.getItem('lamp-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lamp - Cadastro</title>
@@ -19,6 +20,7 @@
     <link rel="stylesheet" href="../src/styles/cadastro.css">
     <link rel="shortcut icon" type="image/png" href="/favicon.png">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="module" src="../src/js/ui/theme.js"></script>
 
 </head>
 
@@ -32,7 +34,6 @@
 
     <main class="container-cadastro ui-page-main">
         <div class="info-cadastro">
-            <span class="auth-brand"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Lamp</span>
             <h1>O primeiro passo para uma aventura.</h1>
             <p>O primeiro passo para desbloquear um mundo de oportunidades educacionais e crescimento pessoal.</p>
             <p>Ao fazê-lo, você se torna parte de uma comunidade dedicada ao conhecimento, onde o aprendizado é
