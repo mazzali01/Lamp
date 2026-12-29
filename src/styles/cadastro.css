@@ -10,19 +10,6 @@
     background: transparent;
 }
 
-.auth-theme-toggle {
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 1100;
-    border: 1px solid var(--glass-border);
-    border-radius: 50%;
-    color: var(--text);
-    background: var(--glass-bg);
-    box-shadow: var(--shadow-sm);
-    backdrop-filter: blur(12px);
-}
-
 .info-cadastro {
     display: flex;
     min-width: 0;
@@ -121,7 +108,7 @@
     width: 100%;
     min-height: 48px;
     padding: 12px 14px;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text);
     background: var(--bg-elevated);
@@ -269,7 +256,7 @@
     width: 100%;
     min-height: 48px;
     padding: 12px 20px;
-    border: 0;
+    border: 1.5px solid transparent;
     border-radius: var(--radius-sm);
     color: #ffffff;
     background: var(--color-primary);
@@ -332,4 +319,20 @@
     .cadastro {
         padding: 22px 18px;
     }
+}
+
+:root[data-theme="light"] .cadastro {
+    border-color: var(--border);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-md), var(--inner-highlight);
+}
+
+:root[data-theme="light"] .auth-footer {
+    background: transparent;
+}
+
+:root[data-theme="light"] #bt_cad {
+    color: #ffffff;
+    background: linear-gradient(135deg, #0b8a64 0%, #10b981 100%);
+    box-shadow: 0 8px 20px rgba(11, 138, 100, 0.26);
 }

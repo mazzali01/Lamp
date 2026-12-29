@@ -7,6 +7,12 @@
     background: transparent;
 }
 
+:root[data-theme="light"] #profileCard {
+    border-color: var(--border);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-md), var(--inner-highlight);
+}
+
 #profileCard {
     display: grid;
     width: min(100%, 1080px);
@@ -108,7 +114,7 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid transparent;
+    border: 1.5px solid transparent;
     border-radius: 8px;
     color: var(--text);
     background: var(--glass-bg);

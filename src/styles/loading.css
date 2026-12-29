@@ -26,44 +26,42 @@
     width: clamp(92px, 12vw, 132px);
     height: auto;
     object-fit: contain;
-    animation: lampLoadingFloat 1.5s ease-in-out infinite;
+    animation: lampLoadingFloat 3.4s ease-in-out infinite;
 }
 
 @keyframes lampLoadingFloat {
     0%,
     100% {
-        transform: translateY(-10px);
+        transform: translateY(-9px);
     }
 
     50% {
-        transform: translateY(10px);
+        transform: translateY(9px);
     }
 }
 
 .loading-bar {
-    width: 150px;
-    height: 4px;
+    width: 190px;
+    height: 6px;
     overflow: hidden;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.16);
 }
 
 .loading-bar-fill {
-    width: 45%;
+    width: 0%;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #35c594, #5eead4, #fbbf24);
-    animation: lampLoadingBar 1.3s ease-in-out infinite;
+    background: linear-gradient(90deg, #35c594 0%, #5eead4 65%, #fbbf24 100%);
+    animation: lampLoadingFill 1.05s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
 }
 
-@keyframes lampLoadingBar {
-    0% {
-        transform: translateX(-110%);
-    }
-
-    100% {
-        transform: translateX(240%);
-    }
+@keyframes lampLoadingFill {
+    0% { width: 0%; }
+    28% { width: 34%; }
+    58% { width: 67%; }
+    84% { width: 89%; }
+    100% { width: 100%; }
 }
 
 .loading-text {
@@ -82,8 +80,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loading-logo,
+    .loading-logo {
+        animation: none;
+    }
+
     .loading-bar-fill {
+        width: 100%;
         animation: none;
     }
 }

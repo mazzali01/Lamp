@@ -243,6 +243,14 @@
     background: linear-gradient(90deg, #fde68a, #fbbf24, transparent);
 }
 
+#taskDone .kpi-card:last-child {
+    border-color: rgba(251, 191, 36, 0.42);
+    background:
+        linear-gradient(145deg, rgba(251, 191, 36, 0.12), transparent 62%),
+        var(--bg-elevated);
+    box-shadow: var(--shadow-md), var(--inner-highlight);
+}
+
 .kpi-card:hover {
     border-color: var(--glass-border);
     box-shadow: var(--shadow-md);
@@ -517,4 +525,38 @@
 
 :root[data-theme="light"] .legend-erros {
     background: rgba(13, 15, 54, 0.22);
+}
+
+:root[data-theme="light"] #media,
+:root[data-theme="light"] #mediaSubjects,
+:root[data-theme="light"] #development,
+:root[data-theme="light"] .kpi-card {
+    border-color: var(--border);
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-md), var(--inner-highlight);
+}
+
+:root[data-theme="light"] #media:hover,
+:root[data-theme="light"] #mediaSubjects:hover,
+:root[data-theme="light"] #development:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 12px 28px rgba(11, 138, 100, 0.18);
+}
+
+:root[data-theme="light"] #taskDone .kpi-card:last-child {
+    border-color: rgba(201, 122, 8, 0.45);
+    background:
+        linear-gradient(145deg, rgba(245, 158, 11, 0.12), transparent 62%),
+        var(--bg-elevated);
+    box-shadow: var(--shadow-md), var(--inner-highlight);
+}
+
+:root[data-theme="light"] #numLumens {
+    background: none;
+    color: #92400e;
+}
+
+:root[data-theme="light"] .quick-link:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 12px 28px rgba(11, 138, 100, 0.18);
 }
