@@ -8,12 +8,19 @@ const lampLogo = `${import.meta.env.BASE_URL}assets/newLampSF01.png`;
 // Função para exibir a tela de loading
 function showLoadingScreen() {
     fetch(`${import.meta.env.BASE_URL}components/loading.html`)
-        .then(response => response.text())
+        .then(response => {
+            if (!response.ok) throw new Error(`Erro HTTP ${response.status}`);
+            return response.text();
+        })
         .then(data => {
             const loadingScreen = document.querySelector(".loadingScreen");
+            if (!loadingScreen) return;
             loadingScreen.innerHTML = data;
-            loadingScreen.querySelector(".loading-logo").src = lampLogo;
-            document.body.classList.add('no-scroll'); // Adiciona a classe no-scroll ao body
+
+            const logoImg = loadingScreen.querySelector(".loading-logo, img");
+            if (logoImg) logoImg.src = lampLogo;
+
+            document.body.classList.add('no-scroll');
         })
         .catch(error => {
             console.error("Erro ao carregar a tela de carregamento: ", error);
@@ -47,7 +54,7 @@ auth.onAuthStateChanged((user) => {
                 setTimeout(hideLoadingScreen, 1200);
             });
     } else {
-        // Se não houver um usuário autenticado, oculta a tela de loading após 2 segundos
+        // Se não houver um usuário autenticado, oculta a tela de loading após 1.2 segundos
         setTimeout(hideLoadingScreen, 1200);
     }
 });
